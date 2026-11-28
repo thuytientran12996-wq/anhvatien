@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
 <title>Thiệp cưới Anh & Tiên</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="robots" content="noindex, nofollow">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Trân trọng kính mời bạn đến dự tiệc cưới của Hoàng Anh & Thủy Tiên, 02.05.2027 tại Đà Nẵng.">
 <meta property="og:title" content="Hoàng Anh & Thủy Tiên · 02.05.2027">
@@ -50,74 +50,64 @@ h1,h2,h3{font-weight:400;text-wrap:balance;margin:0}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--daisy);outline-offset:3px}
 
-/* ---------- 3D envelope gate (demo) ---------- */
-.gate{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:var(--olive-dk);color:var(--cream);overflow:hidden;text-align:center;
-  padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-left,0px));
-  transition:opacity 1.1s cubic-bezier(.4,0,.2,1),visibility 0s linear 1.1s}
-.gate.gone{opacity:0;visibility:hidden;pointer-events:none}
-.gate-bg{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;object-position:50% 35%;z-index:0;filter:grayscale(1) blur(2px);transform:scale(1.04);transition:transform 6s cubic-bezier(.2,.6,.2,1),filter 2s ease}
-.gate.open .gate-bg{transform:scale(1.1);filter:grayscale(1) blur(4px)}
-.gate::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(120% 80% at 50% 55%,rgba(40,39,22,.25),rgba(30,29,15,.78))}
+/* ---------- Envelope gate: couple photo behind a beige landscape envelope ---------- */
+.gate{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:var(--olive-dk);color:var(--cream);overflow:hidden;text-align:center;
+  padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-left,0px));transition:opacity .9s ease .8s,visibility 0s linear 1.7s}
+.gate.open{opacity:0;visibility:hidden}
+.gate-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;z-index:0;filter:grayscale(1) blur(1.5px);transform:scale(1.04)}
+.gate::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(40,39,22,.55) 0%,rgba(40,39,22,.35) 45%,rgba(40,39,22,.7) 100%)}
 .gate > *:not(.gate-bg){position:relative;z-index:2}
 .g-eyebrow{font-family:var(--f-body);font-weight:300;font-size:12px;letter-spacing:.32em;text-transform:lowercase;opacity:.9;margin:0}
-.g-names{font-family:var(--f-script);font-size:clamp(40px,11vw,58px);line-height:1.2;margin:0;text-shadow:0 2px 12px rgba(0,0,0,.25)}
+.g-names{font-family:var(--f-script);font-size:clamp(46px,13vw,64px);line-height:1.25;margin:0;text-shadow:0 2px 12px rgba(0,0,0,.25)}
 .g-names .amp{font-size:.8em;padding:0 .12em}
 .g-date{font-family:var(--f-display);font-size:19px;letter-spacing:.22em;margin:0}
-.g-hint{font-family:var(--f-body);font-size:12px;letter-spacing:.08em;opacity:.85;margin:0;display:flex;align-items:center;gap:6px;animation:pulse 2.4s ease-in-out infinite;transition:opacity .5s}
+.g-hint{font-family:var(--f-body);font-size:12px;letter-spacing:.08em;opacity:.85;margin:0;display:flex;align-items:center;gap:6px;animation:pulse 2.2s ease-in-out infinite}
 .g-hint .ico{width:18px;height:18px}
-.gate.open .g-hint{opacity:0;animation:none}
-.g-top,.g-date{transition:transform 1.6s cubic-bezier(.3,.7,.2,1),opacity 1.2s ease}
-.gate.open .g-top{transform:translateY(-24px);opacity:0}
-@keyframes pulse{50%{opacity:.45}}
+@keyframes pulse{50%{opacity:.4}}
+.env{position:relative;width:min(80vw,360px);max-width:100%;aspect-ratio:3/2;background:var(--beige);border-radius:3px;box-shadow:0 22px 44px rgba(0,0,0,.4);cursor:pointer;border:0;padding:0;font:inherit;color:var(--olive);perspective:900px;transition:transform .9s ease .3s}
+.env:hover{transform:translateY(-3px)}
+.gate.open .env{transform:translateY(40px) scale(.94)}
+.env .pocket{position:absolute;inset:0;z-index:1}
+.env .flap{position:absolute;left:0;right:0;top:0;height:58%;transform-origin:top;transition:transform .8s ease;z-index:2}
+.env .flap svg,.env .pocket svg{width:100%;height:100%;display:block;overflow:visible}
+.gate.open .flap{transform:rotateX(180deg)}
+.seal{position:absolute;top:58%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;z-index:3;
+  background:radial-gradient(circle at 36% 30%,#8f3535,var(--wine) 58%,#4a1212);box-shadow:0 3px 8px rgba(0,0,0,.3),inset 0 0 0 4px rgba(255,255,255,.07);
+  display:grid;place-items:center;transition:transform .4s ease,opacity .4s ease}
+.seal::before{content:"";position:absolute;inset:7px;border-radius:50%;border:1px solid rgba(241,217,196,.45)}
+.seal span{font-family:var(--f-display);font-weight:500;font-size:15px;letter-spacing:.12em;color:#f1d9c4;display:flex;align-items:center;gap:4px;padding-left:.12em}
+.seal span i{width:1px;height:16px;background:rgba(241,217,196,.7)}
+.gate.open .seal{transform:translate(-50%,-50%) scale(.5);opacity:0}
+.env .e-to{position:absolute;left:0;right:0;bottom:11%;z-index:2;font-family:var(--f-display);font-style:italic;font-size:clamp(14px,3.8vw,17px);color:var(--olive-dk);padding:0 12%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-.stage{--w:min(84vw,380px);width:var(--w);margin-top:calc(var(--w)*.12);perspective:1100px;perspective-origin:50% 30%}
-.tilt{transform-style:preserve-3d;transform:rotateX(var(--rx,9deg)) rotateY(var(--ry,0deg));transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.float{animation:float 5.5s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-5px)}}
-.gate.open .float{animation-play-state:paused}
-.env{position:relative;display:block;width:100%;aspect-ratio:3/2;perspective:900px;border:0;padding:0;background:none;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent}
-.env:focus-visible{outline:2px solid var(--cream);outline-offset:6px}
-/* soft contact shadow on the "table" */
-.env::before{content:"";position:absolute;left:6%;right:6%;bottom:-9%;height:16%;border-radius:50%;background:rgba(10,10,4,.55);filter:blur(14px);transform:translateZ(-1px);transition:opacity 1s,transform 1s}
-.env > span{position:absolute;display:block}
-.e-back{inset:0;border-radius:4px;background:#d8d0b3 url("../assets/paper-canvas.png") 0 0/128px;box-shadow:0 1px 0 rgba(255,255,255,.25) inset}
-/* olive liner seen inside once the flap lifts */
-.e-liner{left:3.5%;right:3.5%;top:2.5%;height:70%;border-radius:2px 2px 0 0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
-  background:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 2px,transparent 2px 9px),linear-gradient(180deg,#4a492a,#5f5e36 60%,#3d3c20)}
-.e-card{left:7%;right:7%;top:8%;height:86%;z-index:2;border-radius:2px;background:#f6f3e7 url("../assets/paper-canvas.png") 0 0/128px;color:var(--olive-dk);outline:1px solid rgba(107,106,63,.35);outline-offset:-7px;display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:9%;gap:2px;box-shadow:0 -2px 8px rgba(0,0,0,.18)}
-.e-card small{font-family:var(--f-caps);font-size:10px;letter-spacing:.32em;text-transform:uppercase;opacity:.85}
-.e-card b{color:var(--wine);font-family:var(--f-script);font-weight:400;font-size:clamp(26px,7.5vw,34px);line-height:1.3}
-.gate.open .e-card{animation:pull .85s cubic-bezier(.3,.7,.2,1) .7s forwards}
-@keyframes pull{to{transform:translateY(-58%)}}
-.gate.open .stage{animation:lift 1s cubic-bezier(.5,0,.25,1) 1.45s forwards}
-@keyframes lift{to{transform:translateY(-6%) scale(1.18);opacity:0}}
-.e-pocket{inset:0;z-index:3;filter:drop-shadow(0 -1px 1px rgba(60,55,30,.12))}
-.e-pocket svg,.e-face svg{width:100%;height:100%;display:block;overflow:visible}
-.e-to{left:0;right:0;bottom:9%;z-index:5;font-family:var(--f-display);font-style:italic;font-size:clamp(14px,3.8vw,17px);color:var(--olive-dk);padding:0 12%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* flap: two faces, hinged at the top edge */
-.e-flap{left:0;right:0;top:0;height:60%;z-index:6;transform-origin:50% 0;transform-style:preserve-3d;transform:rotateX(0)}
-.gate.open .e-flap{animation:flap .8s cubic-bezier(.55,.05,.3,1) .1s forwards}
-@keyframes flap{0%{transform:rotateX(0);z-index:6}49%{z-index:6}50%{z-index:1}100%{transform:rotateX(178deg);z-index:1}}
-.e-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.e-face.in{transform:rotateX(180deg)}
-.e-face.in svg{transform:scaleY(-1)}
-.e-paper{position:absolute;inset:0;pointer-events:none;background:url("../assets/paper-canvas.png") 0 0/128px}
-.e-tex{inset:0;z-index:4;pointer-events:none;background:url("../assets/paper-canvas.png") 0 0/128px;clip-path:polygon(0 0,50% 57.5%,100% 0,100% 100%,0 100%)}
-.e-flap .e-paper{clip-path:polygon(0 0,100% 0,50% 100%)}
-.e-cast{left:8%;right:8%;top:0;height:64%;z-index:5;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(180deg,transparent 40%,rgba(50,45,20,.28));filter:blur(3px);transition:opacity .5s .4s}
-.gate.open .e-cast{opacity:0}
-/* wax seal sits on the flap tip and leaves with it */
-.seal{position:absolute;left:50%;top:100%;width:58px;height:58px;margin:-31px 0 0 -29px;border-radius:50%;
-  background:radial-gradient(circle at 34% 28%,#a54848,var(--wine) 55%,#3f0f0f);
-  box-shadow:0 4px 7px rgba(0,0,0,.35),0 1px 1px rgba(0,0,0,.3),inset 0 2px 3px rgba(255,255,255,.18),inset 0 -3px 5px rgba(0,0,0,.35);
-  display:grid;place-items:center;transform:translateZ(1px)}
-.seal::before{content:"";position:absolute;inset:-3px;border-radius:47% 53% 50% 48%/52% 46% 54% 48%;background:inherit;z-index:-1;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+
+/* ---------- demo v3: realistic paper envelope, straight and still ---------- */
+.env{background:var(--beige) url("../assets/paper-grain.png") 0 0/128px;border-radius:2px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 1px 1px rgba(0,0,0,.18),0 4px 8px rgba(0,0,0,.16),0 18px 30px -6px rgba(0,0,0,.42),0 40px 60px -20px rgba(0,0,0,.35);
+  transition:transform .9s cubic-bezier(.4,0,.2,1) .55s,opacity .6s ease 1s}
+.env:hover{transform:none}
+.env::before{content:"";position:absolute;inset:0;z-index:0;border-radius:2px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(0,0,0,.05))}
+.env .pocket{z-index:1}
+/* side panels a shade apart, so the folds read in relief */
+.env .pocket::before,.env .pocket::after{content:"";position:absolute;inset:0;pointer-events:none}
+.env .pocket::before{clip-path:polygon(0 0,46% 54%,0 100%);background:linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,0))}
+.env .pocket::after{clip-path:polygon(100% 0,54% 54%,100% 100%);background:linear-gradient(270deg,rgba(0,0,0,.07),rgba(0,0,0,0))}
+.env .pocket svg path:first-child{fill:#e3ddc5}
+.env .pocket svg{filter:drop-shadow(0 -1px 1.5px rgba(70,62,30,.22))}
+.env .flap svg{filter:drop-shadow(0 2px 2.5px rgba(60,52,25,.28))}
+.env .flap{transition:transform .9s cubic-bezier(.55,.05,.3,1)}
+.env .flap::after{content:"";position:absolute;inset:0;background:url("../assets/paper-grain.png") 0 0/128px;clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none}
+.gate.open .env{transform:translateY(24px) scale(.97)}
+/* wax seal with an uneven pressed edge */
+.seal{background:radial-gradient(circle at 34% 28%,#a54848,var(--wine) 55%,#3f0f0f);
+  box-shadow:0 3px 6px rgba(0,0,0,.35),0 1px 1px rgba(0,0,0,.3),inset 0 2px 3px rgba(255,255,255,.18),inset 0 -3px 5px rgba(0,0,0,.35)}
+.seal::before{inset:-3px;border:0;border-radius:47% 53% 50% 48%/52% 46% 54% 48%;background:inherit;z-index:-1;box-shadow:0 2px 4px rgba(0,0,0,.25)}
 .seal::after{content:"";position:absolute;inset:8px;border-radius:50%;box-shadow:inset 0 1px 2px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.15)}
-.seal b{font-family:var(--f-display);font-weight:500;font-size:15px;letter-spacing:.12em;color:#f1d9c4;display:flex;align-items:center;gap:4px;padding-left:.12em;text-shadow:0 -1px 0 rgba(0,0,0,.35)}
-.seal b i{width:1px;height:16px;background:rgba(241,217,196,.7)}
-.env:active .seal{transform:translateZ(1px) scale(.96)}
-/* ---------- canvas paper + 3D transitions on the card ---------- */
-.card .band,.card .film,.card footer,.polaroid,.detail,.cal,.count > div{background-image:url("../assets/paper-canvas.png");background-size:128px}
+.gate{cursor:pointer}
+
+/* ---------- paper texture + 3D transitions on the card ---------- */
+.card .band,.card .film,.card footer,.polaroid,.detail,.cal,.count > div{background-image:url("../assets/paper-grain.png");background-size:128px}
 body.pre .card{opacity:0;transform:perspective(1400px) rotateX(-9deg) translateY(36px) scale(.97)}
 .card{transform-origin:50% 0;transition:opacity 1.2s cubic-bezier(.3,.6,.2,1),transform 1.5s cubic-bezier(.2,.7,.2,1)}
 .card section,.chapter,.detail{perspective:1000px}
@@ -131,9 +121,7 @@ body.pre .card{opacity:0;transform:perspective(1400px) rotateX(-9deg) translateY
 .fx-turn{rotate:y -95deg;transform-origin:50% 50%}
 .fx.in{opacity:1;translate:0 0 0;rotate:0deg;scale:1}
 .polaroid{box-shadow:0 1px 2px rgba(0,0,0,.12),0 8px 16px rgba(0,0,0,.12),0 22px 40px rgba(0,0,0,.14)!important}
-.hero-photo{overflow:hidden}
-.hero-photo img{transform:translateY(var(--py,0)) scale(1.08);will-change:transform}
-@media (prefers-reduced-motion:reduce){.fx{opacity:1;translate:none;rotate:none}.float{animation:none}}
+@media (prefers-reduced-motion:reduce){.fx{opacity:1;translate:none;rotate:none}}
 
 /* Tien's hand-drawn couple, used as a tintable mask so it takes each band's colour */
 .doodle{display:block;margin:0 auto;aspect-ratio:500/372;width:150px;max-width:100%;background:currentColor;
@@ -293,51 +281,23 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 16px 30p
 
 <div class="gate" id="gate">
   <img class="gate-bg" src="../assets/photos/coast.webp" alt="">
-  <div class="g-top">
-    <span class="doodle sm" aria-hidden="true"></span>
-    <p class="g-eyebrow">wedding invitation</p>
-    <p class="g-names">Anh <span class="amp">&amp;</span> Tiên</p>
-  </div>
-  <div class="stage"><div class="tilt" id="tilt"><div class="float">
-    <button class="env" id="openBtn" type="button" aria-label="Mở thiệp">
-      <span class="e-back" aria-hidden="true"></span>
-      <span class="e-liner" aria-hidden="true"></span>
-      <span class="e-card" aria-hidden="true"><small>Save the date</small><b>Anh &amp; Tiên</b></span>
-      <span class="e-pocket" aria-hidden="true"><svg viewBox="0 0 300 200" preserveAspectRatio="none">
-<defs>
-<linearGradient id="pl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9e3cc"/><stop offset="1" stop-color="#dcd4b7"/></linearGradient>
-<linearGradient id="pr" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#d8d0b2"/><stop offset="1" stop-color="#cfc6a6"/></linearGradient>
-<linearGradient id="pb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe9d4"/><stop offset="1" stop-color="#e2dbc1"/></linearGradient>
-<filter id="ps" x="-10%" y="-30%" width="120%" height="160%"><feDropShadow dx="0" dy="-1.5" stdDeviation="2.4" flood-color="#4a4524" flood-opacity=".28"/></filter>
-<filter id="pn"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .3 0 0 0 0 .28 0 0 0 0 .2 0 0 0 .22 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
-</defs>
-<path d="M0 6 Q0 0 6 0 L146 112 Q150 115 146 118 L6 200 Q0 200 0 194Z" fill="url(#pl)"/>
-<path d="M300 6 Q300 0 294 0 L154 112 Q150 115 154 118 L294 200 Q300 200 300 194Z" fill="url(#pr)"/>
-<path d="M0 196 L143 100 Q150 95 157 100 L300 196 Q300 200 296 200 L4 200 Q0 200 0 196Z" fill="url(#pb)" filter="url(#ps)"/>
-<path d="M2 195 L144 100 Q150 96 156 100 L298 195" fill="none" stroke="#fffdf4" stroke-opacity=".7" stroke-width=".8"/>
-<g filter="url(#pn)"><path d="M0 0 L150 115 L300 0 V200 H0Z" fill="#000"/></g>
-</svg></span>
-      <span class="e-tex" aria-hidden="true"></span>
-      <span class="e-to" data-to-env>Kính mời bạn thân mến</span>
-      <span class="e-cast" aria-hidden="true"></span>
-      <span class="e-flap" aria-hidden="true">
-        <span class="e-face out"><svg viewBox="0 0 300 120" preserveAspectRatio="none">
-<defs><linearGradient id="fo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6dfc6"/><stop offset="1" stop-color="#d9d1b2"/></linearGradient></defs>
-<path d="M0 0 H300 L158 114 Q150 120 142 114Z" fill="url(#fo)"/>
-<path d="M5 3 L150 112 L295 3" fill="none" stroke="#fbf8ee" stroke-width="5" stroke-linejoin="round" opacity=".5"/>
-<path d="M5 3 L150 112 L295 3" fill="none" stroke="#fbf8ee" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.1 5.5"/>
-<path d="M11 2 L150 105 L289 2" fill="none" stroke="#fbf8ee" stroke-width="0.8" stroke-dasharray="3 2" opacity=".9"/>
-<path d="M0 .6 H300" stroke="#fffdf4" stroke-opacity=".6" stroke-width="1.2"/>
-</svg><span class="e-paper"></span><span class="seal"><b>A<i></i>T</b></span></span>
-        <span class="e-face in"><svg viewBox="0 0 300 120" preserveAspectRatio="none">
-<defs><linearGradient id="fi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f3e21"/><stop offset="1" stop-color="#5f5e36"/></linearGradient>
-<pattern id="fp" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V9" stroke="#fff" stroke-opacity=".06" stroke-width="2"/></pattern></defs>
-<path d="M0 0 H300 L158 114 Q150 120 142 114Z" fill="#d8d0b3"/>
-<path d="M10 0 H290 L156 104 Q150 109 144 104Z" fill="url(#fi)"/><path d="M10 0 H290 L156 104 Q150 109 144 104Z" fill="url(#fp)"/>
-</svg></span>
-      </span>
-    </button>
-  </div></div></div>
+  <span class="doodle sm" aria-hidden="true"></span>
+  <p class="g-eyebrow">wedding invitation</p>
+  <p class="g-names">Anh <span class="amp">&amp;</span> Tiên</p>
+  <button class="env" id="openBtn" type="button" aria-label="Mở thiệp">
+    <span class="pocket" aria-hidden="true"><svg viewBox="0 0 300 200" preserveAspectRatio="none">
+      <path d="M0 200 L150 92 L300 200 Z" fill="#e2dcc4"/>
+      <path d="M0 0 L132 108 M300 0 L168 108" stroke="#d3cbad" stroke-width="1" fill="none"/>
+    </svg></span>
+    <span class="flap" aria-hidden="true"><svg viewBox="0 0 300 116" preserveAspectRatio="none">
+      <path d="M0 0 H300 L150 116 Z" fill="#ddd6bb"/>
+      <path d="M4 3 L150 113 L296 3" fill="none" stroke="#fbf8ee" stroke-width="5" stroke-linejoin="round" opacity=".55"/>
+      <path d="M4 3 L150 113 L296 3" fill="none" stroke="#fbf8ee" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.1 5.5"/>
+      <path d="M10 2 L150 106 L290 2" fill="none" stroke="#fbf8ee" stroke-width="0.8" stroke-dasharray="3 2" opacity=".9"/>
+    </svg></span>
+    <span class="seal" aria-hidden="true"><span>A<i></i>T</span></span>
+    <span class="e-to" data-to-env>Kính mời bạn thân mến</span>
+  </button>
   <p class="g-date">02.05.2027 · Đà Nẵng</p>
   <p class="g-hint"><svg class="ico" aria-hidden="true"><use href="#i-tap"/></svg>Chạm vào phong bì để mở thiệp</p>
 </div>
@@ -524,26 +484,19 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 16px 30p
   bgm.addEventListener('playing', function(){ show(true); });
   mb.addEventListener('click', function(){ if (bgm.paused) play(); else bgm.pause(); });
 
-  // 3D envelope: tap opens the flap, the bouquet rises, then the card takes over
-  var gate = document.getElementById('gate'), tilt = document.getElementById('tilt');
+  // Envelope: one tap anywhere opens it
+  var gate = document.getElementById('gate'), opened = false;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.body.classList.add('locked','pre');
-  function onMove(e){ if (gate.classList.contains('open')) return;
-    var r = gate.getBoundingClientRect(), x = (e.clientX - r.width/2)/r.width, y = (e.clientY - r.height/2)/r.height;
-    tilt.style.setProperty('--ry', (x*10).toFixed(2)+'deg'); tilt.style.setProperty('--rx', (9 - y*8).toFixed(2)+'deg'); }
-  if (!reduce && matchMedia('(hover: hover)').matches) gate.addEventListener('pointermove', onMove);
-  var opened = false, done = false, timer;
-  function finish(){ if (done) return; done = true; clearTimeout(timer);
-    gate.classList.add('gone'); document.body.classList.remove('locked'); window.scrollTo(0,0);
-    requestAnimationFrame(function(){ document.body.classList.remove('pre'); });
-    mb.hidden = false; }
-  document.getElementById('openBtn').addEventListener('click', function(){
-    if (opened) { finish(); return; }
-    opened = true; play();
-    tilt.style.setProperty('--ry','0deg'); tilt.style.setProperty('--rx','4deg');
-    gate.classList.add('open');
-    timer = setTimeout(finish, reduce ? 400 : 1650);
-  });
+  function openCard(e){
+    if (opened) return; opened = true; if (e) e.preventDefault();
+    play();
+    gate.classList.add('open'); document.body.classList.remove('locked'); window.scrollTo(0,0);
+    setTimeout(function(){ document.body.classList.remove('pre'); }, reduce ? 0 : 900);
+    mb.hidden = false;
+  }
+  gate.addEventListener('click', openCard);
+  document.getElementById('openBtn').addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') openCard(e); });
 
   // Varied 3D reveals while scrolling: titles flip up, photos swing in, cards turn over, details rise
   function fxFor(el){
@@ -559,8 +512,6 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 16px 30p
     items.forEach(function(el){ if (el.matches('.chapter')) return; var k = Array.prototype.indexOf.call(el.parentNode.children, el);
       el.classList.add('fx', fxFor(el)); el.style.transitionDelay = (k % 3) * 90 + 'ms'; io.observe(el); });
   }
-  var hp = document.querySelector('.hero-photo img');
-  if (hp && !reduce) window.addEventListener('scroll', function(){ var y = Math.min(window.scrollY, 900); hp.style.setProperty('--py', (y*0.06).toFixed(1)+'px'); }, {passive:true});
 })();
 </script>
 </body>
