@@ -82,7 +82,7 @@ a{color:inherit}
 
 
 /* ---------- demo v3: realistic paper envelope, straight and still ---------- */
-.env{background:var(--beige) url("../assets/paper-grain.png") 0 0/128px;border-radius:2px;
+.env{background:var(--beige) url("../assets/paper-thick.png") 0 0/128px;border-radius:2px;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 1px 1px rgba(0,0,0,.18),0 4px 8px rgba(0,0,0,.16),0 18px 30px -6px rgba(0,0,0,.42),0 40px 60px -20px rgba(0,0,0,.35);
   transition:transform .9s cubic-bezier(.4,0,.2,1) .55s,opacity .6s ease 1s}
 .env:hover{transform:none}
@@ -97,7 +97,7 @@ a{color:inherit}
 .env .pocket svg{filter:drop-shadow(0 -1px 1.5px rgba(70,62,30,.22))}
 .env .flap svg{filter:drop-shadow(0 2px 2.5px rgba(60,52,25,.28))}
 .env .flap{transition:transform .9s cubic-bezier(.55,.05,.3,1)}
-.env .flap::after{content:"";position:absolute;inset:0;background:url("../assets/paper-grain.png") 0 0/128px;clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none}
+.env .flap::after{content:"";position:absolute;inset:0;background:url("../assets/paper-thick.png") 0 0/128px;clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none}
 .gate.open .env{transform:translateY(24px) scale(.97)}
 /* wax seal with an uneven pressed edge */
 .seal{background:radial-gradient(circle at 34% 28%,#a54848,var(--wine) 55%,#3f0f0f);
@@ -107,21 +107,34 @@ a{color:inherit}
 .gate{cursor:pointer}
 
 /* ---------- paper texture + 3D transitions on the card ---------- */
-.card .band,.card .film,.card footer,.polaroid,.detail,.cal,.count > div{background-image:url("../assets/paper-grain.png");background-size:128px}
+.card .band,.card .film,.card footer,.polaroid,.detail,.cal,.count > div{background-image:url("../assets/paper-thick.png");background-size:128px}
 body.pre .card{opacity:0;transform:perspective(1400px) rotateX(-9deg) translateY(36px) scale(.97)}
 .card{transform-origin:50% 0;transition:opacity 1.2s cubic-bezier(.3,.6,.2,1),transform 1.5s cubic-bezier(.2,.7,.2,1)}
 .card section,.chapter,.detail{perspective:1000px}
 .fx{opacity:0;transition:opacity .9s ease,translate 1.15s cubic-bezier(.2,.7,.2,1),rotate 1.15s cubic-bezier(.2,.7,.2,1),scale 1.15s cubic-bezier(.2,.7,.2,1)}
 .fx-rise{translate:0 34px;rotate:x 16deg;transform-origin:50% 100%}
-.fx-flip{rotate:x 80deg;transform-origin:50% 100%}
-.fx-fold{rotate:x -85deg;transform-origin:50% 0}
+.fx-flip{rotate:x 70deg;transform-origin:50% 100%}
+.fx-fold{rotate:x -70deg;transform-origin:50% 0}
 .fx-swing-l{rotate:y 60deg;transform-origin:0 50%}
 .fx-swing-r{rotate:y -60deg;transform-origin:100% 50%}
 .fx-depth{translate:0 0 -320px}
-.fx-turn{rotate:y -95deg;transform-origin:50% 50%}
+.fx-turn{rotate:y -70deg;transform-origin:50% 50%}
 .fx.in{opacity:1;translate:0 0 0;rotate:0deg;scale:1}
 .polaroid{box-shadow:0 1px 2px rgba(0,0,0,.12),0 8px 16px rgba(0,0,0,.12),0 22px 40px rgba(0,0,0,.14)!important}
 @media (prefers-reduced-motion:reduce){.fx{opacity:1;translate:none;rotate:none}}
+/* thick sheets: each band is a sheet of heavy paper laid over the previous one */
+.card{perspective:1600px;perspective-origin:50% 30%}
+.card section{position:relative}
+.card .band,.card .film{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -14px 22px -14px rgba(0,0,0,.22),0 -8px 16px -8px rgba(0,0,0,.38)}
+/* page transition: a sheet swings down into place from its top edge as it reaches the screen */
+.page{opacity:0;rotate:x -32deg;translate:0 40px -60px;transform-origin:50% 0;transition:opacity 1s ease,rotate 1.3s cubic-bezier(.2,.75,.2,1),translate 1.3s cubic-bezier(.2,.75,.2,1)}
+.page.in{opacity:1;rotate:0deg;translate:0 0 0}
+/* photos: film frames turn over one by one, polaroids swing, the closing photo comes from depth */
+.strip{perspective:900px}
+.strip figure.fx-turn{rotate:y -70deg;transform-origin:50% 50%}
+.strip figure.fx-turn.in{rotate:0deg}
+.polaroid.fx{transition-duration:.9s,1.4s,1.4s,1.4s}
+@media (prefers-reduced-motion:reduce){.page{opacity:1;rotate:none;translate:none}}
 
 /* Tien's hand-drawn couple, used as a tintable mask so it takes each band's colour */
 .doodle{display:block;margin:0 auto;aspect-ratio:500/372;width:150px;max-width:100%;background:currentColor;
@@ -498,19 +511,23 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 16px 30p
   gate.addEventListener('click', openCard);
   document.getElementById('openBtn').addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') openCard(e); });
 
-  // Varied 3D reveals while scrolling: titles flip up, photos swing in, cards turn over, details rise
+  // 3D transitions: each band turns in like a page, photos flip or swing, text rises
   function fxFor(el){
     if (el.matches('.polaroid')) return el.closest('.chapter:nth-of-type(even)') ? 'fx-swing-r' : 'fx-swing-l';
+    if (el.matches('.strip figure')) return 'fx-turn';
     if (el.matches('.title,h2,.big-names,.guest,.closing-line')) return 'fx-flip';
-    if (el.matches('.strip,.doodle,.closing img,.closing .photo')) return 'fx-depth';
+    if (el.matches('.doodle,.closing img,.closing .photo')) return 'fx-depth';
     if (el.matches('.detail,.cal,.count') || el.querySelector('.btn')) return 'fx-turn';
     if (el.matches('.chapter h3')) return 'fx-fold';
     return 'fx-rise'; }
-  var items = document.querySelectorAll('.card section:not(.hero) > *, .chapter > *');
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function(es){ es.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } }); }, {rootMargin:'0px 0px -10% 0px'});
+    document.querySelectorAll('.card section:not(.hero)').forEach(function(sec){ sec.classList.add('page'); io.observe(sec); });
+    var items = document.querySelectorAll('.card section:not(.hero):not(.film) > *, .chapter > *, .strip figure');
     items.forEach(function(el){ if (el.matches('.chapter')) return; var k = Array.prototype.indexOf.call(el.parentNode.children, el);
-      el.classList.add('fx', fxFor(el)); el.style.transitionDelay = (k % 3) * 90 + 'ms'; io.observe(el); });
+      el.classList.add('fx', fxFor(el)); el.style.transitionDelay = (300 + (k % 3) * 110) + 'ms'; io.observe(el); });
+    // on later scrolls, items appear without the page delay
+    setTimeout(function(){ items.forEach(function(el){ if (!el.classList.contains('in')) el.style.transitionDelay = ''; }); }, 4000);
   }
 })();
 </script>
