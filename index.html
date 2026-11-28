@@ -79,6 +79,62 @@ a{color:inherit}
 .gate.open .seal{transform:translate(-50%,-50%) scale(.5);opacity:0}
 .env .e-to{position:absolute;left:0;right:0;bottom:11%;z-index:2;font-family:var(--f-display);font-style:italic;font-size:clamp(14px,3.8vw,17px);color:var(--olive-dk);padding:0 12%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
+
+/* ---------- demo v3: realistic paper envelope, straight and still ---------- */
+.env{background:var(--beige) url("assets/paper-thick.png") 0 0/128px;border-radius:2px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 1px 1px rgba(0,0,0,.18),0 4px 8px rgba(0,0,0,.16),0 18px 30px -6px rgba(0,0,0,.42),0 40px 60px -20px rgba(0,0,0,.35);
+  transition:transform .9s cubic-bezier(.4,0,.2,1) .55s,opacity .6s ease 1s}
+.env:hover{transform:none}
+.env::before{content:"";position:absolute;inset:0;z-index:0;border-radius:2px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(0,0,0,.05))}
+.env .pocket{z-index:1}
+/* side panels a shade apart, so the folds read in relief */
+.env .pocket::before,.env .pocket::after{content:"";position:absolute;inset:0;pointer-events:none}
+.env .pocket::before{clip-path:polygon(0 0,46% 54%,0 100%);background:linear-gradient(90deg,rgba(255,255,255,.18),rgba(255,255,255,0))}
+.env .pocket::after{clip-path:polygon(100% 0,54% 54%,100% 100%);background:linear-gradient(270deg,rgba(0,0,0,.07),rgba(0,0,0,0))}
+.env .pocket svg path:first-child{fill:#e3ddc5}
+.env .pocket svg{filter:drop-shadow(0 -1px 1.5px rgba(70,62,30,.22))}
+.env .flap svg{filter:drop-shadow(0 2px 2.5px rgba(60,52,25,.28))}
+.env .flap{transition:transform .9s cubic-bezier(.55,.05,.3,1)}
+.env .flap::after{content:"";position:absolute;inset:0;background:url("assets/paper-thick.png") 0 0/128px;clip-path:polygon(0 0,100% 0,50% 100%);pointer-events:none}
+.gate.open .env{transform:translateY(24px) scale(.97)}
+/* wax seal with an uneven pressed edge */
+.seal{background:radial-gradient(circle at 34% 28%,#a54848,var(--wine) 55%,#3f0f0f);
+  box-shadow:0 3px 6px rgba(0,0,0,.35),0 1px 1px rgba(0,0,0,.3),inset 0 2px 3px rgba(255,255,255,.18),inset 0 -3px 5px rgba(0,0,0,.35)}
+.seal::before{inset:-3px;border:0;border-radius:47% 53% 50% 48%/52% 46% 54% 48%;background:inherit;z-index:-1;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+.seal::after{content:"";position:absolute;inset:8px;border-radius:50%;box-shadow:inset 0 1px 2px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.15)}
+.gate{cursor:pointer}
+
+/* ---------- paper texture + 3D transitions on the card ---------- */
+.card .band,.card .film,.card footer,.polaroid,.detail,.cal,.count > div{background-image:url("assets/paper-thick.png");background-size:128px}
+body.pre .card{opacity:0;transform:perspective(1400px) rotateX(-9deg) translateY(36px) scale(.97)}
+.card{transform-origin:50% 0;transition:opacity 1.2s cubic-bezier(.3,.6,.2,1),transform 1.5s cubic-bezier(.2,.7,.2,1)}
+.card section,.chapter,.detail{perspective:1000px}
+.fx{opacity:0;transition:opacity .9s ease,translate 1.15s cubic-bezier(.2,.7,.2,1),rotate 1.15s cubic-bezier(.2,.7,.2,1),scale 1.15s cubic-bezier(.2,.7,.2,1)}
+.fx-rise{translate:0 34px;rotate:x 16deg;transform-origin:50% 100%}
+.fx-flip{rotate:x 70deg;transform-origin:50% 100%}
+.fx-fold{rotate:x -70deg;transform-origin:50% 0}
+.fx-swing-l{rotate:y 60deg;transform-origin:0 50%}
+.fx-swing-r{rotate:y -60deg;transform-origin:100% 50%}
+.fx-depth{translate:0 0 -320px}
+.fx-turn{rotate:y -70deg;transform-origin:50% 50%}
+.fx.in{opacity:1;translate:0 0 0;rotate:0deg;scale:1}
+.polaroid{box-shadow:0 1px 2px rgba(0,0,0,.12),0 8px 16px rgba(0,0,0,.12),0 22px 40px rgba(0,0,0,.14)!important}
+@media (prefers-reduced-motion:reduce){.fx{opacity:1;translate:none;rotate:none}}
+/* thick sheets: each band is a sheet of heavy paper laid over the previous one */
+.card{perspective:1600px;perspective-origin:50% 30%}
+.card section{position:relative}
+.card .band,.card .film{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -14px 22px -14px rgba(0,0,0,.22),0 -8px 16px -8px rgba(0,0,0,.38)}
+/* page transition: a sheet swings down into place from its top edge as it reaches the screen */
+.page{opacity:0;rotate:x -32deg;translate:0 40px -60px;transform-origin:50% 0;transition:opacity 1s ease,rotate 1.3s cubic-bezier(.2,.75,.2,1),translate 1.3s cubic-bezier(.2,.75,.2,1)}
+.page.in{opacity:1;rotate:0deg;translate:0 0 0}
+/* photos: film frames turn over one by one, polaroids swing, the closing photo comes from depth */
+.strip{perspective:900px}
+.strip figure.fx-turn{rotate:y -70deg;transform-origin:50% 50%}
+.strip figure.fx-turn.in{rotate:0deg}
+.polaroid.fx{transition-duration:.9s,1.4s,1.4s,1.4s}
+@media (prefers-reduced-motion:reduce){.page{opacity:1;rotate:none;translate:none}}
+
 /* Tien's hand-drawn couple, used as a tintable mask so it takes each band's colour */
 .doodle{display:block;margin:0 auto;aspect-ratio:500/372;width:150px;max-width:100%;background:currentColor;
   -webkit-mask:url("assets/couple-drawing.png") center/contain no-repeat;mask:url("assets/couple-drawing.png") center/contain no-repeat}
@@ -440,14 +496,53 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 16px 30p
   bgm.addEventListener('playing', function(){ show(true); });
   mb.addEventListener('click', function(){ if (bgm.paused) play(); else bgm.pause(); });
 
-  // Envelope
-  var gate = document.getElementById('gate');
-  document.body.classList.add('locked');
-  document.getElementById('openBtn').addEventListener('click', function(){
+  // Envelope: one tap anywhere opens it
+  var gate = document.getElementById('gate'), opened = false;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.body.classList.add('locked','pre');
+  function openCard(e){
+    if (opened) return; opened = true; if (e) e.preventDefault();
     play();
     gate.classList.add('open'); document.body.classList.remove('locked'); window.scrollTo(0,0);
+    setTimeout(function(){ document.body.classList.remove('pre'); }, reduce ? 0 : 900);
     mb.hidden = false;
-  });
+  }
+  gate.addEventListener('click', openCard);
+  document.getElementById('openBtn').addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') openCard(e); });
+
+  // 3D transitions: each band turns in like a page, photos flip or swing, text rises
+  function fxFor(el){
+    if (el.matches('.polaroid')) return el.closest('.chapter:nth-of-type(even)') ? 'fx-swing-r' : 'fx-swing-l';
+    if (el.matches('.strip figure')) return 'fx-turn';
+    if (el.matches('.title,h2,.big-names,.guest,.closing-line')) return 'fx-flip';
+    if (el.matches('.doodle,.closing img,.closing .photo')) return 'fx-depth';
+    if (el.matches('.detail,.cal,.count') || el.querySelector('.btn')) return 'fx-turn';
+    if (el.matches('.chapter h3')) return 'fx-fold';
+    return 'fx-rise'; }
+  // Reveal by layout position (offsetTop ignores 3D transforms, so a tilted or pushed-back item is never missed)
+  if (!reduce) {
+    var pages = Array.prototype.slice.call(document.querySelectorAll('.card section:not(.hero)'));
+    var items = Array.prototype.slice.call(document.querySelectorAll('.card section:not(.hero):not(.film) > *, .chapter > *, .strip figure')).filter(function(el){ return !el.matches('.chapter'); });
+    var strip = document.querySelector('.strip');
+    pages.forEach(function(sec){ sec.classList.add('page'); });
+    items.forEach(function(el){ var k = Array.prototype.indexOf.call(el.parentNode.children, el);
+      el.classList.add('fx', fxFor(el)); el.style.transitionDelay = (250 + (k % 3) * 110) + 'ms'; });
+    function absTop(el){ var t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; }
+    var ticking = false;
+    function check(){ ticking = false;
+      var line = window.scrollY + window.innerHeight * 0.92;
+      pages.concat(items).forEach(function(el){
+        if (el.classList.contains('in')) return;
+        if (absTop(el) > line) return;
+        if (strip && el.parentNode === strip && el.offsetLeft > strip.scrollLeft + strip.clientWidth - 20) return;
+        el.classList.add('in'); });
+    }
+    function req(){ if (!ticking) { ticking = true; requestAnimationFrame(check); } }
+    window.addEventListener('scroll', req, {passive:true}); window.addEventListener('resize', req);
+    if (strip) strip.addEventListener('scroll', req, {passive:true});
+    setTimeout(req, 950);
+    setTimeout(function(){ items.forEach(function(el){ if (!el.classList.contains('in')) el.style.transitionDelay = ''; }); }, 4000);
+  }
 })();
 </script>
 </body>
