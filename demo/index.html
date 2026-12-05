@@ -81,31 +81,27 @@ a{color:inherit}
 .env .e-to{position:absolute;left:0;right:0;bottom:11%;z-index:2;font-family:var(--f-display);font-style:italic;font-size:clamp(14px,3.8vw,17px);color:var(--olive-dk);padding:0 12%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 
-/* ---------- bilingual: English under each Vietnamese line ---------- */
-.en{display:block;font-family:var(--f-display);font-style:italic;font-weight:400;letter-spacing:.02em;text-transform:none;opacity:.78;line-height:1.35;margin-top:3px}
-p.en{margin-top:6px;font-size:16px}
-.title .en{font-size:19px;opacity:.75;margin-top:4px;color:var(--olive)}
-.wine .title .en,.olive .title .en{color:inherit}
-.eyebrow .en,.num .en,.detail b .en{display:inline;font-size:1em;font-family:inherit;font-style:normal;opacity:.7}
-.eyebrow .en::before,.num .en::before,.detail b .en::before{content:" · "}
+/* ---------- bilingual: one rule everywhere. English sits right under its Vietnamese line,
+   same colour, Cormorant italic, lighter ---------- */
+.en{display:block;font-family:var(--f-display);font-style:italic;font-weight:400;text-transform:none;letter-spacing:.01em;
+  font-size:.82em;line-height:1.35;opacity:.68;margin:.18em 0 0;color:inherit}
+p.en{font-size:16.5px;margin-top:.5em}
+.chapter p.en{font-size:16px}
+.eyebrow .en,.num .en,.detail b .en,.count span .en,.swipe .en,.g-hint .en,.btn .en,footer .en,.cal .mon b .en{
+  font-size:13px;letter-spacing:.02em;margin-top:2px}
+.eyebrow .en{margin-bottom:4px}
+.title .en{font-size:20px;margin-top:6px}
 .chapter h3{flex-wrap:wrap}
-.chapter h3 .en{display:block;flex-basis:100%;font-size:.62em;margin:-2px 0 0 34px}
-.chapter p.en{font-size:15.5px;margin-top:8px}
-.swipe .en{display:inline;font-family:inherit;font-style:normal}
-.swipe .en::before{content:" · "}
-.count span .en{font-size:.85em;letter-spacing:.06em;margin-top:1px}
-.sched span .en{font-size:.82em}
-.detail .en{font-size:.95em}
-.guest-en{font-size:17px;text-align:center;margin:2px 0 0}
-.closing-line + .en{font-size:18px;margin-top:8px}
-.btn .en{display:inline;font-family:inherit;font-style:normal;opacity:.75;margin:0}
-.btn .en::before{content:" · "}
-.g-hint .en{display:inline;font-family:inherit;font-style:normal}
-.g-hint .en::before{content:" · "}
-footer .en{display:inline;font-family:inherit;font-style:normal}
-footer .en::before{content:" · "}
-.cal .mon b .en{display:inline;font-size:.6em;opacity:.7}
-.cal .mon b .en::before{content:" · "}
+.chapter h3 .en{flex-basis:100%;font-size:17px;margin:0 0 0 34px}
+.g-hint{flex-wrap:wrap;justify-content:center}
+.g-hint .en{flex-basis:100%;text-align:center}
+.btn{flex-wrap:wrap;justify-content:center;text-align:center;line-height:1.25}
+.btn .en{flex-basis:100%}
+.cal .mon b .en{font-size:15px;letter-spacing:.04em}
+.guest-en{font-size:18px;text-align:center}
+.count span .en{text-transform:lowercase}
+.sched span .en{font-size:13px}
+footer .en{margin-top:3px}
 
 
 /* ---------- demo v3: realistic paper envelope, straight and still ---------- */
@@ -339,7 +335,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 16px 30p
     <span class="e-to" data-to-env>Kính mời bạn thân mến</span>
   </button>
   <p class="g-date">02.05.2027 · Đà Nẵng</p>
-  <p class="g-hint"><svg class="ico" aria-hidden="true"><use href="#i-tap"/></svg>Chạm vào phong bì để mở thiệp<span class="en">Tap to open</span></p>
+  <p class="g-hint"><svg class="ico" aria-hidden="true"><use href="#i-tap"/></svg>Chạm vào phong bì để mở thiệp<span class="en">Tap to open your invitation</span></p>
 </div>
 
 <audio id="bgm" src="../assets/music.mp3" loop preload="auto" playsinline></audio>
@@ -376,12 +372,12 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 16px 30p
       <figure><img src="../assets/photos/fountain.webp" alt="Bên đài phun nước ở Torino" width="1100" height="1540"><figcaption>Torino</figcaption></figure>
       <figure><img src="../assets/photos/vietnam.webp" alt="Hoàng Anh và Thủy Tiên ở Việt Nam" width="1100" height="1467"><figcaption>Việt Nam</figcaption></figure>
     </div>
-    <p class="swipe">← vuốt để xem thêm →<span class="en">swipe for more</span></p>
+    <p class="swipe">← vuốt để xem thêm →<span class="en">swipe to see more</span></p>
   </section>
 
   <section class="band beige" id="story">
     <p class="eyebrow">Our love story</p>
-    <h2 class="title">Câu chuyện của tụi mình<span class="en">Our story</span></h2>
+    <h2 class="title">Câu chuyện của tụi mình<span class="en">How it all began</span></h2>
 
     <article class="chapter">
       <div class="polaroid wide"><img src="../assets/photos/eiffel.webp" alt="Lần đầu gặp nhau, trước tháp Eiffel" width="1100" height="827"></div>
@@ -410,7 +406,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 16px 30p
   </section>
 
   <section class="band wine" id="invite">
-    <p class="eyebrow">Trân trọng kính mời<span class="en">You are invited</span></p>
+    <p class="eyebrow">Trân trọng kính mời<span class="en">With love, we invite</span></p>
     <p class="guest" data-to2>Bạn thân mến</p>
     <p class="en guest-en" data-to2-en>Dear friend</p>
     <span class="doodle md" style="margin:18px auto 22px" aria-hidden="true"></span>
@@ -433,7 +429,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 16px 30p
 
   <section class="band beige" id="countdown">
     <p class="eyebrow">Tháng năm · 2027<span class="en">May 2027</span></p>
-    <h2 class="title">Ngày chung đôi<span class="en">Our wedding day</span></h2>
+    <h2 class="title">Ngày chung đôi<span class="en">The day we say I do</span></h2>
     <div class="cal">
       <div class="mon"><b>Tháng 5<span class="en">May</span></b><span>2027</span></div>
       <table aria-label="Lịch tháng 5 năm 2027">
@@ -452,12 +448,12 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 16px 30p
     <div style="margin-top:52px">
       <span class="doodle bread md" style="margin-bottom:12px" aria-hidden="true"></span>
       <p class="eyebrow">Wedding day</p>
-      <h2 class="title">Thời gian sự kiện<span class="en">Schedule</span></h2>
+      <h2 class="title">Thời gian sự kiện<span class="en">Order of the day</span></h2>
       <ol class="sched">
         <li><time>10h00</time><span class="pic"><svg class="ico" aria-hidden="true"><use href="#i-welcome"/></svg></span><i class="dot"></i><span>Đón khách<span class="en">Welcome</span></span></li>
         <li><time>11h00</time><span class="pic"><svg class="ico" aria-hidden="true"><use href="#i-rings"/></svg></span><i class="dot"></i><span>Làm lễ<span class="en">Ceremony</span></span></li>
-        <li><time>11h30</time><span class="pic"><svg class="ico" aria-hidden="true"><use href="#i-cake"/></svg></span><i class="dot"></i><span>Cắt bánh<span class="en">Cake</span></span></li>
-        <li><time>12h00</time><span class="pic"><svg class="ico" aria-hidden="true"><use href="#i-dine"/></svg></span><i class="dot"></i><span>Khai tiệc<span class="en">Banquet</span></span></li>
+        <li><time>11h30</time><span class="pic"><svg class="ico" aria-hidden="true"><use href="#i-cake"/></svg></span><i class="dot"></i><span>Cắt bánh<span class="en">Cake cutting</span></span></li>
+        <li><time>12h00</time><span class="pic"><svg class="ico" aria-hidden="true"><use href="#i-dine"/></svg></span><i class="dot"></i><span>Khai tiệc<span class="en">Reception</span></span></li>
         <li><time>14h00</time><span class="pic"><svg class="ico" aria-hidden="true"><use href="#i-moonheart"/></svg></span><i class="dot"></i><span>Kết tiệc<span class="en">Farewell</span></span></li>
       </ol>
     </div>
@@ -465,9 +461,9 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 16px 30p
 
   <section class="band wine rsvp center" id="rsvp">
     <p class="eyebrow">RSVP</p>
-    <h2 class="title">Xác nhận tham dự<span class="en">Kindly reply</span></h2>
+    <h2 class="title">Xác nhận tham dự<span class="en">Kindly RSVP</span></h2>
     <p data-rsvp-text>Ngày vui của chúng mình sẽ trọn vẹn hơn khi có bạn ở bên. Để thuận tiện cho việc sắp xếp, bạn phản hồi giúp tụi mình trước ngày <b>19/04/2027</b> nhé.</p>
-    <p class="en" data-rsvp-en style="max-width:30em;margin:-12px auto 22px">Our day will only be complete with you there. To help us plan, please reply before <b>19/04/2027</b>.</p>
+    <p class="en" data-rsvp-en style="max-width:30em;margin:-14px auto 22px">Our day would not be complete without you. To help us plan, please let us know before <b>19/04/2027</b>.</p>
     <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeDK3iBPu513jw8AzisQv7jRbtweDNNm2kUJD8pdPWf-vwBIg/viewform" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Phản hồi tại đây<span class="en">Reply here</span></a>
   </section>
 
