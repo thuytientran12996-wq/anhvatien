@@ -80,6 +80,31 @@ a{color:inherit}
 .env .e-to{position:absolute;left:0;right:0;bottom:11%;z-index:2;font-family:var(--f-display);font-style:italic;font-size:clamp(14px,3.8vw,17px);color:var(--olive-dk);padding:0 12%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 
+/* ---------- bilingual: one rule everywhere. English sits right under its Vietnamese line,
+   same colour, Cormorant italic, lighter ---------- */
+.en{display:block;font-family:var(--f-display);font-style:italic;font-weight:400;text-transform:none;letter-spacing:.01em;
+  font-size:.82em;line-height:1.35;opacity:.68;margin:.18em 0 0;color:inherit}
+p.en{font-size:16.5px;margin-top:.5em}
+.chapter p.en{font-size:16px}
+.eyebrow .en,.num .en,.detail b .en,.count span .en,.swipe .en,.g-hint .en,.btn .en,footer .en,.cal .mon b .en{
+  font-size:13px;letter-spacing:.02em;margin-top:2px}
+.eyebrow .en{margin-bottom:4px}
+.title .en{font-size:20px;margin-top:6px}
+.chapter h3{flex-wrap:wrap}
+.chapter h3 .en{flex-basis:100%;font-size:17px;margin:0 0 0 34px}
+.g-hint{flex-wrap:wrap;justify-content:center}
+.g-hint .en{flex-basis:100%;text-align:center}
+.btn{flex-wrap:wrap;justify-content:center;text-align:center;line-height:1.25}
+.btn .en{flex-basis:100%}
+.cal .mon b .en{font-size:15px;letter-spacing:.04em}
+.guest-en{font-size:18px;text-align:center}
+.count span .en{text-transform:lowercase}
+.sched span .en{font-size:13px}
+footer{letter-spacing:.1em;padding:22px 64px 30px}
+footer .ft{display:block;white-space:nowrap}
+footer .en{margin-top:4px;letter-spacing:.08em;white-space:nowrap}
+
+
 /* ---------- demo v3: realistic paper envelope, straight and still ---------- */
 .env{background:var(--beige) url("../assets/paper-thick.png") 0 0/128px;border-radius:2px;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 1px 1px rgba(0,0,0,.18),0 4px 8px rgba(0,0,0,.16),0 18px 30px -6px rgba(0,0,0,.42),0 40px 60px -20px rgba(0,0,0,.35);
@@ -311,7 +336,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 16px 30p
     <span class="e-to" data-to-env>Kính mời bạn thân mến</span>
   </button>
   <p class="g-date">07.05.2027 · Hà Nội</p>
-  <p class="g-hint"><svg class="ico" aria-hidden="true"><use href="#i-tap"/></svg>Chạm vào phong bì để mở thiệp</p>
+  <p class="g-hint"><svg class="ico" aria-hidden="true"><use href="#i-tap"/></svg>Chạm vào phong bì để mở thiệp<span class="en">Tap to open your invitation</span></p>
 </div>
 
 <audio id="bgm" src="../assets/music.mp3" loop preload="auto" playsinline></audio>
@@ -333,6 +358,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 16px 30p
 
     </div>
     <p class="greet" data-greet>Chúng mình rất vui khi được mời bạn đến chung vui trong ngày đặc biệt của chúng mình.</p>
+    <p class="en greet" data-greet-en style="margin-top:6px">We would be so happy to have you celebrate our special day with us.</p>
     <div class="quick">
       <span><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>10h00 · 07.05.2027</span>
       <span><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Hà Nội</span>
@@ -347,102 +373,109 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 16px 30p
       <figure><img src="../assets/photos/fountain.webp" alt="Bên đài phun nước ở Torino" width="1100" height="1540"><figcaption>Torino</figcaption></figure>
       <figure><img src="../assets/photos/vietnam.webp" alt="Hoàng Anh và Thủy Tiên ở Việt Nam" width="1100" height="1467"><figcaption>Việt Nam</figcaption></figure>
     </div>
-    <p class="swipe">← vuốt để xem thêm →</p>
+    <p class="swipe">← vuốt để xem thêm →<span class="en">swipe to see more</span></p>
   </section>
 
   <section class="band beige" id="story">
     <p class="eyebrow">Our love story</p>
-    <h2 class="title">Câu chuyện của tụi mình</h2>
+    <h2 class="title">Câu chuyện của tụi mình<span class="en">How it all began</span></h2>
 
     <article class="chapter">
       <div class="polaroid wide"><img src="../assets/photos/eiffel.webp" alt="Lần đầu gặp nhau, trước tháp Eiffel" width="1100" height="827"></div>
-      <span class="num">Chương một</span>
-      <h3><svg class="ico" aria-hidden="true"><use href="#i-plane"/></svg>Gặp nhau ở Pháp</h3>
+      <span class="num">Chương một<span class="en">Chapter one</span></span>
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-plane"/></svg>Gặp nhau ở Pháp<span class="en">Meeting in France</span></h3>
       <p>Chúng mình gặp nhau ở Pháp, khi cả hai vẫn còn là sinh viên với nhiều điều chưa biết về tương lai.</p>
+      <p class="en">We met in France, when we were both still students with so much about the future still unknown.</p>
     </article>
 
     <article class="chapter">
       <div class="polaroid wide"><img src="../assets/photos/salt.webp" alt="Cùng nhau đi qua những chuyến đi của tuổi trẻ" width="1100" height="825"></div>
-      <span class="num">Chương hai</span>
-      <h3><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg>Chín năm bên nhau</h3>
+      <span class="num">Chương hai<span class="en">Chapter two</span></span>
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg>Chín năm bên nhau<span class="en">Nine years together</span></h3>
       <p>Từ một cuộc gặp gỡ tình cờ, chúng mình đã cùng nhau đi qua 9 năm, cùng lớn lên và trải qua đủ những vui buồn của tuổi trẻ.</p>
+      <p class="en">What began as a chance meeting became nine years together, growing up side by side through all the joys and sorrows of youth.</p>
     </article>
 
     <article class="chapter">
       <div class="polaroid"><img src="../assets/photos/chic.webp" alt="Về chung một nhà" width="1100" height="1467" style="object-position:50% 30%"></div>
-      <span class="num">Chương ba</span>
-      <h3><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Về chung một nhà</h3>
+      <span class="num">Chương ba<span class="en">Chapter three</span></span>
+      <h3><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Về chung một nhà<span class="en">Building a home together</span></h3>
       <p>Và rồi, sau 9 năm đồng hành, chúng mình quyết định về chung một nhà. Chúng mình rất vui khi có thể chia sẻ khoảnh khắc đặc biệt này cùng gia đình, bạn bè và những người mà chúng mình luôn trân quý.</p>
+      <p class="en">And now, after nine years side by side, we have decided to build a home together. We are so happy to share this special moment with our families, our friends and everyone we hold dear.</p>
     </article>
     <span class="doodle dance md" style="margin-top:44px" aria-hidden="true"></span>
   </section>
 
   <section class="band wine" id="invite">
-    <p class="eyebrow">Trân trọng kính mời</p>
+    <p class="eyebrow">Trân trọng kính mời<span class="en">With love, we invite</span></p>
     <p class="guest" data-to2>Bạn thân mến</p>
+    <p class="en guest-en" data-to2-en>Dear friend</p>
     <span class="doodle md" style="margin:18px auto 22px" aria-hidden="true"></span>
 
-    <p class="center" style="margin:0;opacity:.85">đến chung vui trong ngày cưới của</p>
+    <p class="center" style="margin:0;opacity:.85">đến chung vui trong ngày cưới của<span class="en">to celebrate the wedding of</span></p>
     <p class="big-names" data-bignames><span>Thủy Tiên</span><span class="amp">&amp;</span><span>Hoàng Anh</span></p>
 
     <div class="detail">
       <svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>
-      <p><b>Thời gian</b><span class="hl">10h00 · Thứ sáu, 07.05.2027</span></p>
+      <p><b>Thời gian<span class="en">Time</span></b><span class="hl">10h00 · Thứ sáu, 07.05.2027</span><span class="en">Friday, 7 May 2027</span></p>
       <svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg>
-      <p><b>Âm lịch</b>Ngày 02 tháng 04 năm Đinh Mùi</p>
+      <p><b>Âm lịch<span class="en">Lunar date</span></b>Ngày 02 tháng 04 năm Đinh Mùi<span class="en">2nd day of the 4th lunar month, year of Đinh Mùi</span></p>
       <svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>
-      <p><b>Địa điểm</b><span class="hl">THANH THỦY PALACE</span><br>Trung tâm tiệc cưới · Sảnh T1<br>609A Trương Định, Hoàng Mai, Hà Nội</p>
+      <p><b>Địa điểm<span class="en">Venue</span></b><span class="hl">THANH THỦY PALACE</span><br>Trung tâm tiệc cưới · Sảnh T1<span class="en">Wedding centre · Hall T1</span><br>609A Trương Định, Hoàng Mai, Hà Nội</p>
     </div>
-    <p class="center" style="margin-top:22px"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Thanh+Th%E1%BB%A7y+Palace+609A+Tr%C6%B0%C6%A1ng+%C4%90%E1%BB%8Bnh+Ho%C3%A0ng+Mai+H%C3%A0+N%E1%BB%99i" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Xem đường đi</a></p>
+    <p class="center" style="margin-top:22px"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Thanh+Th%E1%BB%A7y+Palace+609A+Tr%C6%B0%C6%A1ng+%C4%90%E1%BB%8Bnh+Ho%C3%A0ng+Mai+H%C3%A0+N%E1%BB%99i" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>Xem đường đi<span class="en">Directions</span></a></p>
     <p class="center" style="margin-top:20px;font-style:italic;opacity:.85" data-presence>Sự có mặt của bạn là niềm vui của chúng mình.</p>
+    <p class="en center" data-presence-en style="margin-top:4px">Your presence is our greatest joy.</p>
   </section>
 
   <section class="band beige" id="countdown">
-    <p class="eyebrow">Tháng năm · 2027</p>
-    <h2 class="title">Ngày chung đôi</h2>
+    <p class="eyebrow">Tháng năm · 2027<span class="en">May 2027</span></p>
+    <h2 class="title">Ngày chung đôi<span class="en">The day we say I do</span></h2>
     <div class="cal">
-      <div class="mon"><b>Tháng 5</b><span>2027</span></div>
+      <div class="mon"><b>Tháng 5<span class="en">May</span></b><span>2027</span></div>
       <table aria-label="Lịch tháng 5 năm 2027">
         <thead><tr><th>T2</th><th>T3</th><th>T4</th><th>T5</th><th>T6</th><th>T7</th><th>CN</th></tr></thead>
         <tbody id="calBody"></tbody>
       </table>
     </div>
     <div class="count">
-      <div><b id="cd-d">--</b><span>Ngày</span></div>
-      <div><b id="cd-h">--</b><span>Giờ</span></div>
-      <div><b id="cd-m">--</b><span>Phút</span></div>
-      <div><b id="cd-s">--</b><span>Giây</span></div>
+      <div><b id="cd-d">--</b><span>Ngày<span class="en">days</span></span></div>
+      <div><b id="cd-h">--</b><span>Giờ<span class="en">hours</span></span></div>
+      <div><b id="cd-m">--</b><span>Phút<span class="en">minutes</span></span></div>
+      <div><b id="cd-s">--</b><span>Giây<span class="en">seconds</span></span></div>
     </div>
-    <p class="center" style="margin-top:22px"><a class="btn" href="https://stripo.email/fr/calendar-links/1f771435-6d1f-4c95-8916-f1ee82121f72/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>Lưu vào lịch</a></p>
+    <p class="center" style="margin-top:22px"><a class="btn" href="https://stripo.email/fr/calendar-links/1f771435-6d1f-4c95-8916-f1ee82121f72/" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>Lưu vào lịch<span class="en">Add to calendar</span></a></p>
 
     <div style="margin-top:52px">
       <span class="doodle bread md" style="margin-bottom:12px" aria-hidden="true"></span>
       <p class="eyebrow">Wedding day</p>
-      <h2 class="title">Thời gian sự kiện</h2>
+      <h2 class="title">Thời gian sự kiện<span class="en">Order of the day</span></h2>
       <ol class="sched">
-        <li><time>10h00</time><span class="pic"><svg class="ico" aria-hidden="true"><use href="#i-welcome"/></svg></span><i class="dot"></i><span>Đón khách</span></li>
-        <li><time>11h00</time><span class="pic"><svg class="ico" aria-hidden="true"><use href="#i-rings"/></svg></span><i class="dot"></i><span>Làm lễ</span></li>
-        <li><time>11h30</time><span class="pic"><svg class="ico" aria-hidden="true"><use href="#i-cake"/></svg></span><i class="dot"></i><span>Cắt bánh</span></li>
-        <li><time>12h00</time><span class="pic"><svg class="ico" aria-hidden="true"><use href="#i-dine"/></svg></span><i class="dot"></i><span>Khai tiệc</span></li>
-        <li><time>14h00</time><span class="pic"><svg class="ico" aria-hidden="true"><use href="#i-moonheart"/></svg></span><i class="dot"></i><span>Kết tiệc</span></li>
+        <li><time>10h00</time><span class="pic"><svg class="ico" aria-hidden="true"><use href="#i-welcome"/></svg></span><i class="dot"></i><span>Đón khách<span class="en">Welcome</span></span></li>
+        <li><time>11h00</time><span class="pic"><svg class="ico" aria-hidden="true"><use href="#i-rings"/></svg></span><i class="dot"></i><span>Làm lễ<span class="en">Ceremony</span></span></li>
+        <li><time>11h30</time><span class="pic"><svg class="ico" aria-hidden="true"><use href="#i-cake"/></svg></span><i class="dot"></i><span>Cắt bánh<span class="en">Cake cutting</span></span></li>
+        <li><time>12h00</time><span class="pic"><svg class="ico" aria-hidden="true"><use href="#i-dine"/></svg></span><i class="dot"></i><span>Khai tiệc<span class="en">Reception</span></span></li>
+        <li><time>14h00</time><span class="pic"><svg class="ico" aria-hidden="true"><use href="#i-moonheart"/></svg></span><i class="dot"></i><span>Kết tiệc<span class="en">Farewell</span></span></li>
       </ol>
     </div>
   </section>
 
   <section class="band wine rsvp center" id="rsvp">
     <p class="eyebrow">RSVP</p>
-    <h2 class="title">Xác nhận tham dự</h2>
+    <h2 class="title">Xác nhận tham dự<span class="en">Kindly RSVP</span></h2>
     <p data-rsvp-text>Ngày vui của chúng mình sẽ trọn vẹn hơn khi có bạn ở bên. Để thuận tiện cho việc sắp xếp, bạn phản hồi giúp tụi mình trước ngày <b>24/04/2027</b> nhé.</p>
-    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScBrvtE1rnOdCZx4fdXjURq1lDy8mknfh2FBAmtqD6yI07guQ/viewform" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Phản hồi tại đây</a>
+    <p class="en" data-rsvp-en style="max-width:30em;margin:-14px auto 22px">Our day would not be complete without you. To help us plan, please let us know before <b>24/04/2027</b>.</p>
+    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScBrvtE1rnOdCZx4fdXjURq1lDy8mknfh2FBAmtqD6yI07guQ/viewform" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Phản hồi tại đây<span class="en">Reply here</span></a>
   </section>
 
   <section class="closing band olive">
     <img src="../assets/photos/fountain.webp" alt="Hoàng Anh và Thủy Tiên ở Torino" width="1100" height="1540" style="object-position:50% 60%">
     <p class="closing-line" data-closing>Hẹn bạn vào ngày<br><span>07.05.2027</span> nhé!</p>
+    <p class="en" data-closing-en>See you on 07.05.2027!</p>
     <p class="script" style="font-size:34px;margin-top:26px" data-sign>Tiên &amp; Anh</p>
   </section>
 
-  <footer>Với tất cả yêu thương · Hà Nội 2027</footer>
+  <footer><span class="ft">Với tất cả yêu thương · Hà Nội 2027</span><span class="en">With all our love · Hà Nội 2027</span></footer>
 </main>
 
 <script>
@@ -463,13 +496,17 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 16px 30p
 
   // Guest name & tone
   var guest = to || (formal ? 'Quý khách' : 'Bạn thân mến');
-  setText('[data-to-env]', 'Kính mời ' + (to || (formal ? 'quý khách' : 'bạn thân mến'))); setText('[data-to2]', guest);
+  setText('[data-to-env]', 'Kính mời ' + (to || (formal ? 'quý khách' : 'bạn thân mến'))); setText('[data-to2]', guest); var g2 = $('[data-to2-en]'); if (g2) { if (to) g2.hidden = true; else if (formal) g2.textContent = 'Dear guest'; }
   if (to) document.title = 'Thiệp cưới gửi ' + to;
   if (formal) {
     setText('[data-greet]', 'Gia đình chúng tôi trân trọng kính mời quý khách đến dự lễ thành hôn của hai con chúng tôi.');
     setText('[data-presence]', 'Sự có mặt của quý khách là sự hân hạnh của gia đình chúng tôi.');
     $('[data-rsvp-text]').innerHTML = 'Để thuận tiện cho việc sắp xếp, xin quý khách vui lòng phản hồi trước ngày <b>24/04/2027</b>.';
     setText('[data-closing]', 'Rất hân hạnh được đón tiếp quý khách!');
+    setText('[data-greet-en]', 'Our families are honoured to invite you to the wedding of our children.');
+    setText('[data-presence-en]', 'Your presence would be a great honour to our families.');
+    $('[data-rsvp-en]').innerHTML = 'To help with arrangements, we kindly ask you to reply before <b>24/04/2027</b>.';
+    setText('[data-closing-en]', 'We look forward to welcoming you!');
   }
 
   // Calendar May 2027 (1 May 2027 is a Saturday)
