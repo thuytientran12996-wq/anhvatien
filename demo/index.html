@@ -143,6 +143,10 @@ footer .en{margin-top:4px;letter-spacing:.08em;white-space:nowrap}
 .hero-photo{width:min(78%,290px)!important;margin-top:52px!important}
 .hero .greet{margin-top:40px}
 
+/* envelope address: two lines */
+.env .e-to{bottom:6.5%!important;white-space:normal!important;overflow:visible!important;display:flex;flex-direction:column;align-items:center;gap:7px;line-height:1.15}
+.env .e-km{display:block;font-family:var(--f-caps);font-style:normal;font-size:clamp(9px,2.5vw,11px);letter-spacing:.34em;text-transform:uppercase;padding-left:.34em;opacity:.8}
+.env .e-nm{display:block;max-width:100%;font-size:clamp(17px,4.9vw,22px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* ---------- demo v3: realistic paper envelope, straight and still ---------- */
 .env{background:var(--beige) url("../assets/paper-thick.png") 0 0/128px;border-radius:2px;
@@ -380,7 +384,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 16px 30p
       <path d="M10 2 L150 106 L290 2" fill="none" stroke="#fbf8ee" stroke-width="0.8" stroke-dasharray="3 2" opacity=".9"/>
     </svg></span>
     <span class="seal" aria-hidden="true"><span>A<i></i>T</span></span>
-    <span class="e-to" data-to-env>Kính mời bạn thân mến</span>
+    <span class="e-to"><small class="e-km">Kính mời</small><span class="e-nm" data-to-env>bạn thân mến</span></span>
   </button>
   <p class="g-date">02.05.2027 · Đà Nẵng</p>
   <p class="g-hint"><svg class="ico" aria-hidden="true"><use href="#i-tap"/></svg>Chạm vào phong bì để mở thiệp<span class="en">Tap to open your invitation</span></p>
@@ -564,7 +568,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 16px 30p
 
   // Guest name & tone
   var guest = to || (formal ? 'Quý khách' : 'Bạn thân mến');
-  setText('[data-to-env]', 'Kính mời ' + (to || (formal ? 'quý khách' : 'bạn thân mến'))); setText('[data-to2]', guest); var g2 = $('[data-to2-en]'); if (g2) { if (to) g2.hidden = true; else if (formal) g2.textContent = 'Dear guest'; }
+  setText('[data-to-env]', to || (formal ? 'quý khách' : 'bạn thân mến')); setText('[data-to2]', guest); var g2 = $('[data-to2-en]'); if (g2) { if (to) g2.hidden = true; else if (formal) g2.textContent = 'Dear guest'; }
   if (to) document.title = 'Thiệp cưới gửi ' + to;
   if (formal) {
     setText('[data-greet]', 'Gia đình chúng tôi trân trọng kính mời quý khách đến dự lễ thành hôn của hai con chúng tôi.');
