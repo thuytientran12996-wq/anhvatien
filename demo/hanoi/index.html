@@ -602,7 +602,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 16px 30p
     var cnt = document.getElementById('rfCount');
     if (to) name.value = to;
     f.addEventListener('change', function(){ var no = f.querySelector('input[name="entry.1312421221"][value="Rất tiếc, tôi/chúng tôi không thể tham dự"]').checked;
-      cnt.style.display = no ? 'none' : ''; err.textContent = ''; });
+      cnt.style.display = no ? 'none' : ''; var db = document.getElementById('rfDietBox'); if (db) db.style.display = no ? 'none' : ''; err.textContent = ''; });
     f.addEventListener('submit', function(e){ e.preventDefault();
       var att = f.querySelector('input[name="entry.1312421221"]:checked');
       if (!name.value.trim()) { err.textContent = 'Bạn nhập tên giúp mình nhé · Please enter your name'; name.focus(); return; }
@@ -610,7 +610,11 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 16px 30p
       var data = new URLSearchParams();
       data.append('entry.1660412811', name.value.trim());
       data.append('entry.1312421221', att.value);
-      if (att.value === 'Có, tôi/chúng tôi sẽ tham dự') data.append('entry.1450847971', f.querySelector('input[name="entry.1450847971"]:checked').value);
+      var yes = att.value === 'Có, tôi/chúng tôi sẽ tham dự';
+      if (yes) { data.append('entry.1450847971', f.querySelector('input[name="entry.1450847971"]:checked').value);
+        var d = document.getElementById('rfDiet'); if (d && d.value.trim()) data.append(d.name, d.value.trim()); }
+      // the Google Form has 3 sections: 1 name + attendance, 2 details (yes), 3 regrets (no)
+      data.append('fvv', '1'); data.append('pageHistory', yes ? '0,1' : '0,2');
       var btn = f.querySelector('.send'); btn.disabled = true;
       fetch('https://docs.google.com/forms/d/e/1FAIpQLScBrvtE1rnOdCZx4fdXjURq1lDy8mknfh2FBAmtqD6yI07guQ/formResponse', {method:'POST', mode:'no-cors', body:data})
         .then(function(){ if (att.value !== 'Có, tôi/chúng tôi sẽ tham dự') { setText('[data-done-text]', 'Cảm ơn đã dành thời gian phản hồi và gửi những lời chúc tốt đẹp đến chúng mình. Dù không thể cùng hiện diện trong ngày đặc biệt này, chúng mình vẫn vô cùng trân trọng tình cảm và sự quan tâm dành cho hai đứa. Hy vọng sẽ sớm có dịp gặp lại và cùng nhau chia sẻ những niềm vui khác. 🤍'); setText('[data-done-en]', "Thank you for taking the time to reply and for your kind wishes. Even though you can't be with us on our special day, we truly treasure your love and care. We hope to see you again soon and share many more happy moments. 🤍"); }
