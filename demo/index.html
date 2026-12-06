@@ -106,6 +106,30 @@ footer .ft{display:block;white-space:nowrap}
 footer .en{margin-top:4px;letter-spacing:.08em;white-space:nowrap}
 
 
+/* ---------- RSVP form inside the card ---------- */
+.rf{max-width:340px;margin:6px auto 0;text-align:left;display:grid;gap:18px}
+.rf label:not(.opt),.rf legend{display:block;font-family:var(--f-caps);font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.9;margin-bottom:6px;padding:0}
+.rf label:not(.opt) .en,.rf legend .en{font-size:13px;letter-spacing:.02em;margin-top:2px}
+.rf fieldset{border:0;margin:0;padding:0;min-width:0}
+.rf input[type=text]{width:100%;box-sizing:border-box;padding:11px 14px;border:1px solid rgba(246,243,231,.55);border-radius:3px;background:rgba(246,243,231,.08);color:var(--cream);font:inherit;font-size:16px}
+.rf input[type=text]:focus{outline:none;border-color:var(--cream);background:rgba(246,243,231,.14)}
+.rf .opts{display:grid;gap:8px}
+.rf .opts.row{grid-template-columns:repeat(4,1fr)}
+.rf .opt{position:relative;display:block;margin:0;font-family:var(--f-body);font-size:15px;text-transform:none;letter-spacing:normal;opacity:1}
+.rf .opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:1;width:100%;height:100%;-webkit-appearance:none;appearance:none;opacity:0!important}
+.rf .opt > span{display:block;padding:10px 12px;border:1px solid rgba(246,243,231,.45);border-radius:3px;text-align:center;line-height:1.3;transition:background .25s,color .25s,border-color .25s}
+.rf .opt > span .en{font-size:14px;opacity:.75}
+.rf .opt input:checked + span{font-weight:400;background:var(--cream);color:var(--wine);border-color:var(--cream)}
+.rf .opt input:focus-visible + span{outline:2px solid var(--cream);outline-offset:2px}
+.rf .send{justify-self:center;cursor:pointer;margin-top:4px}
+.rf .send[disabled]{opacity:.5;cursor:default}
+.rf .err{min-height:1em;margin:0;text-align:center;font-size:13px;color:#f3c9b8}
+.rf-done{display:none;max-width:30em;margin:6px auto 0}
+.rf-done .big{font-family:var(--f-display);font-size:26px;font-style:italic;margin:0}
+.rsvp.sent .rf{display:none}.rsvp.sent .rf-done{display:block}
+.rf-alt{display:block;margin-top:18px;font-size:12px;opacity:.7}
+
+
 /* ---------- demo v3: realistic paper envelope, straight and still ---------- */
 .env{background:var(--beige) url("../assets/paper-thick.png") 0 0/128px;border-radius:2px;
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 1px 1px rgba(0,0,0,.18),0 4px 8px rgba(0,0,0,.16),0 18px 30px -6px rgba(0,0,0,.42),0 40px 60px -20px rgba(0,0,0,.35);
@@ -466,7 +490,25 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 16px 30p
     <h2 class="title">Xác nhận tham dự<span class="en">Kindly RSVP</span></h2>
     <p data-rsvp-text>Ngày vui của chúng mình sẽ trọn vẹn hơn khi có bạn ở bên. Để thuận tiện cho việc sắp xếp, bạn phản hồi giúp tụi mình trước ngày <b>19/04/2027</b> nhé.</p>
     <p class="en" data-rsvp-en style="max-width:30em;margin:-14px auto 22px">Our day would not be complete without you. To help us plan, please let us know before <b>19/04/2027</b>.</p>
-    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeDK3iBPu513jw8AzisQv7jRbtweDNNm2kUJD8pdPWf-vwBIg/viewform" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Phản hồi tại đây<span class="en">Reply here</span></a>
+    <form class="rf" id="rsvpForm" novalidate>
+      <div><label for="rfName">Tên của bạn<span class="en">Your name</span></label>
+        <input type="text" id="rfName" name="entry.559352220" autocomplete="name" required></div>
+      <fieldset><legend>Bạn sẽ đến chứ?<span class="en">Will you join us?</span></legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="entry.877086558" value="Có, tôi/chúng tôi sẽ tham dự" required><span>Có, mình sẽ đến<span class="en">Yes, I'll be there</span></span></label>
+          <label class="opt"><input type="radio" name="entry.877086558" value="Rất tiếc, tôi/chúng tôi không thể tham dự"><span>Rất tiếc, mình không đến được<span class="en">Sorry, I can't make it</span></span></label>
+        </div></fieldset>
+      <fieldset id="rfCount"><legend>Số người tham dự<span class="en">Number of guests</span></legend>
+        <div class="opts row"><label class="opt"><input type="radio" name="entry.924523986" value="1 người" checked><span>1</span></label><label class="opt"><input type="radio" name="entry.924523986" value="2 người"><span>2</span></label><label class="opt"><input type="radio" name="entry.924523986" value="3 người"><span>3</span></label><label class="opt"><input type="radio" name="entry.924523986" value="4 người"><span>4</span></label></div></fieldset>
+      <p class="err" id="rfErr" role="alert"></p>
+      <button class="btn send" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>Gửi phản hồi<span class="en">Send</span></button>
+    </form>
+    <div class="rf-done" role="status">
+      <p class="big">Cảm ơn bạn!</p><span class="en" style="font-size:20px">Thank you!</span>
+      <p data-done-text>Tụi mình đã nhận được phản hồi của bạn.</p>
+      <p class="en" style="margin-top:-14px" data-done-en>We have received your reply.</p>
+    </div>
+    <a class="rf-alt" href="https://docs.google.com/forms/d/e/1FAIpQLSeDK3iBPu513jw8AzisQv7jRbtweDNNm2kUJD8pdPWf-vwBIg/viewform" target="_blank" rel="noopener">Mở biểu mẫu Google · Open the Google Form</a>
   </section>
 
   <section class="closing band olive">
@@ -533,6 +575,31 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 16px 30p
   bgm.addEventListener('pause', function(){ show(false); });
   bgm.addEventListener('playing', function(){ show(true); });
   mb.addEventListener('click', function(){ if (bgm.paused) play(); else bgm.pause(); });
+
+
+  // RSVP inside the card: posts to the Google Form in the background, answers land in Google Forms as usual
+  (function(){
+    var f = document.getElementById('rsvpForm'); if (!f) return;
+    var sec = document.getElementById('rsvp'), err = document.getElementById('rfErr'), name = document.getElementById('rfName');
+    var cnt = document.getElementById('rfCount');
+    if (to) name.value = to;
+    f.addEventListener('change', function(){ var no = f.querySelector('input[name="entry.877086558"][value="Rất tiếc, tôi/chúng tôi không thể tham dự"]').checked;
+      cnt.style.display = no ? 'none' : ''; err.textContent = ''; });
+    f.addEventListener('submit', function(e){ e.preventDefault();
+      var att = f.querySelector('input[name="entry.877086558"]:checked');
+      if (!name.value.trim()) { err.textContent = 'Bạn nhập tên giúp mình nhé · Please enter your name'; name.focus(); return; }
+      if (!att) { err.textContent = 'Bạn chọn có đến hay không nhé · Please let us know if you can come'; return; }
+      var data = new URLSearchParams();
+      data.append('entry.559352220', name.value.trim());
+      data.append('entry.877086558', att.value);
+      if (att.value === 'Có, tôi/chúng tôi sẽ tham dự') data.append('entry.924523986', f.querySelector('input[name="entry.924523986"]:checked').value);
+      var btn = f.querySelector('.send'); btn.disabled = true;
+      fetch('https://docs.google.com/forms/d/e/1FAIpQLSeDK3iBPu513jw8AzisQv7jRbtweDNNm2kUJD8pdPWf-vwBIg/formResponse', {method:'POST', mode:'no-cors', body:data})
+        .then(function(){ if (att.value !== 'Có, tôi/chúng tôi sẽ tham dự') { setText('[data-done-text]', 'Tụi mình rất tiếc vì không gặp được bạn, cảm ơn bạn đã báo nhé.'); setText('[data-done-en]', "We'll miss you, thank you for letting us know."); }
+          sec.classList.add('sent'); })
+        .catch(function(){ btn.disabled = false; err.textContent = 'Chưa gửi được, bạn thử lại nhé · Could not send, please try again'; });
+    });
+  })();
 
   // Envelope: one tap anywhere opens it
   var gate = document.getElementById('gate'), opened = false;
