@@ -141,6 +141,17 @@ footer .en{margin-top:4px;letter-spacing:.08em;white-space:nowrap}
 .h5-city{margin-top:10px}
 .hero-photo{width:min(78%,290px)!important;margin-top:52px!important}
 .hero .greet{margin-top:40px}
+/* envelope address: "Kính mời" above the seal, guest name below it */
+.env .e-km{position:absolute;left:0;right:0;top:31%;z-index:2;text-align:center;font-family:var(--f-display);font-style:italic;font-size:clamp(15px,4.1vw,18px);color:var(--olive-dk);pointer-events:none}
+.env .e-to{bottom:9%!important;font-size:clamp(17px,4.8vw,21px)!important}
+/* realistic wax seal photo */
+.env .seal{width:70px!important;height:70px!important;border-radius:0!important;background:url("../assets/wax-seal-heart.png") center/contain no-repeat!important;box-shadow:none!important;
+  filter:drop-shadow(0 3px 3px rgba(40,10,10,.35)) drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.env .seal::before,.env .seal::after{content:none!important}
+.env .e-km{top:26%!important}
+/* envelope text fades out as soon as the card opens (like the seal) */
+.env .e-km,.env .e-to{transition:opacity .3s ease}
+.gate.open .env .e-km,.gate.open .env .e-to{opacity:0}
 
 
 /* ---------- demo v3: realistic paper envelope, straight and still ---------- */
@@ -378,8 +389,9 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 16px 30p
       <path d="M4 3 L150 113 L296 3" fill="none" stroke="#fbf8ee" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="0.1 5.5"/>
       <path d="M10 2 L150 106 L290 2" fill="none" stroke="#fbf8ee" stroke-width="0.8" stroke-dasharray="3 2" opacity=".9"/>
     </svg></span>
-    <span class="seal" aria-hidden="true"><span>A<i></i>T</span></span>
-    <span class="e-to" data-to-env>Kính mời bạn thân mến</span>
+    <span class="seal" aria-hidden="true"></span>
+    <span class="e-km">Kính mời</span>
+    <span class="e-to" data-to-env>bạn thân mến</span>
   </button>
   <p class="g-date">07.05.2027 · Hà Nội</p>
   <p class="g-hint"><svg class="ico" aria-hidden="true"><use href="#i-tap"/></svg>Chạm vào phong bì để mở thiệp<span class="en">Tap to open your invitation</span></p>
@@ -563,7 +575,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 16px 30p
 
   // Guest name & tone
   var guest = to || (formal ? 'Quý khách' : 'Bạn thân mến');
-  setText('[data-to-env]', 'Kính mời ' + (to || (formal ? 'quý khách' : 'bạn thân mến'))); setText('[data-to2]', guest); var g2 = $('[data-to2-en]'); if (g2) { if (to) g2.hidden = true; else if (formal) g2.textContent = 'Dear guest'; }
+  setText('[data-to-env]', to || (formal ? 'quý khách' : 'bạn thân mến')); setText('[data-to2]', guest); var g2 = $('[data-to2-en]'); if (g2) { if (to) g2.hidden = true; else if (formal) g2.textContent = 'Dear guest'; }
   if (to) document.title = 'Thiệp cưới gửi ' + to;
   if (formal) {
     setText('[data-greet]', 'Gia đình chúng tôi trân trọng kính mời quý khách đến dự lễ thành hôn của hai con chúng tôi.');
