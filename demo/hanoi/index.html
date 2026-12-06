@@ -209,6 +209,10 @@ body.pre .card{opacity:0;transform:perspective(1400px) rotateX(-9deg) translateY
 .stack .it{font-family:var(--f-script);text-transform:none;font-weight:400;font-size:.6em;letter-spacing:0;line-height:1.25;color:var(--beige)}
 .hero .couple{font-family:var(--f-script);font-size:clamp(40px,11.5vw,52px);margin:18px 0 2px;line-height:1.2}
 .hero .couple .nm{white-space:nowrap}
+.hero .couple{display:grid;width:min(100%,330px);margin:22px auto 8px;line-height:1.05}
+.hero .couple .nm:first-child{justify-self:start;padding-left:4px}
+.hero .couple .amp{justify-self:center;font-size:.8em;opacity:.9;margin:0}
+.hero .couple .nm:last-child{justify-self:end;padding-right:4px}
 .hero .date{font-family:var(--f-display);letter-spacing:.4em;font-size:18px;margin:0}
 .hero-photo{margin:28px auto 0;position:relative;width:min(100%,330px)}
 .hero-photo img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:50% 55%;border-radius:999px 999px 4px 4px;border:6px solid var(--cream)}
@@ -533,7 +537,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 16px 30p
   // Names: the host side's child is named first (Vietnamese convention)
   var first = side === 'bride' ? 'Thủy Tiên' : 'Hoàng Anh';
   var second = side === 'bride' ? 'Hoàng Anh' : 'Thủy Tiên';
-  $('[data-couple]').innerHTML = '<span class="nm">' + first + '</span> & <span class="nm">' + second + '</span>';
+  $('[data-couple]').innerHTML = '<span class="nm">' + first + '</span><span class="amp">&amp;</span><span class="nm">' + second + '</span>';
   var bn = $('[data-bignames]').children; bn[0].textContent = first; bn[2].textContent = second;
   setText('[data-sign]', side === 'bride' ? 'Tiên & Anh' : 'Anh & Tiên');
 
