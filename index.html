@@ -121,6 +121,7 @@ footer .en{margin-top:4px;letter-spacing:.08em;white-space:nowrap}
 .rf .opt input:checked + span{font-weight:400;background:var(--cream);color:var(--wine);border-color:var(--cream)}
 .rf .opt input:focus-visible + span{outline:2px solid var(--cream);outline-offset:2px}
 .rf .send{justify-self:center;cursor:pointer;margin-top:4px}
+.rf .opt,.rf .send,.rf input{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .rf .send[disabled]{opacity:.5;cursor:default}
 .rf .err{min-height:1em;margin:0;text-align:center;font-size:13px;color:#f3c9b8}
 .rf-done{display:none;max-width:30em;margin:6px auto 0}
@@ -196,6 +197,10 @@ body.pre .card{opacity:0;transform:perspective(1400px) rotateX(-9deg) translateY
 .strip figure.fx-turn.in{rotate:0deg}
 .polaroid.fx{transition-duration:.9s,1.4s,1.4s,1.4s}
 @media (prefers-reduced-motion:reduce){.page{opacity:1;rotate:none;translate:none}}
+/* once a reveal has finished, drop every 3D transform so taps land exactly where things are drawn (iOS Safari hit-tests 3D layers badly) */
+.fx-fade{rotate:none;translate:none}
+.fx.done,.page.done{rotate:none!important;translate:none!important;scale:none!important;transition:none!important}
+.card section.done:has(.rf){perspective:none}
 
 /* Tien's hand-drawn couple, used as a tintable mask so it takes each band's colour */
 .doodle{display:block;margin:0 auto;aspect-ratio:500/372;width:150px;max-width:100%;background:currentColor;
@@ -644,6 +649,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 16px 30p
     if (el.matches('.strip figure')) return 'fx-turn';
     if (el.matches('.title,h2,.big-names,.guest,.closing-line')) return 'fx-flip';
     if (el.matches('.doodle,.closing img,.closing .photo')) return 'fx-depth';
+    if (el.matches('.rf')) return 'fx-fade';
     if (el.matches('.detail,.cal,.count') || el.querySelector('.btn')) return 'fx-turn';
     if (el.matches('.chapter h3')) return 'fx-fold';
     return 'fx-rise'; }
@@ -663,7 +669,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 16px 30p
         if (el.classList.contains('in')) return;
         if (absTop(el) > line) return;
         if (strip && el.parentNode === strip && el.offsetLeft > strip.scrollLeft + strip.clientWidth - 20) return;
-        el.classList.add('in'); });
+        el.classList.add('in'); setTimeout(function(){ el.classList.add('done'); }, 2200); });
     }
     function req(){ if (!ticking) { ticking = true; requestAnimationFrame(check); } }
     window.addEventListener('scroll', req, {passive:true}); window.addEventListener('resize', req);
