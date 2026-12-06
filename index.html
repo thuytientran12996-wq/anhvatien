@@ -508,7 +508,7 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 16px 30p
     <div style="margin-top:52px">
       <span class="doodle bread md" style="margin-bottom:12px" aria-hidden="true"></span>
       <p class="eyebrow">Wedding day</p>
-      <h2 class="title">Thời gian sự kiện<span class="en">Order of the day</span></h2>
+      <h2 class="title">Thời gian sự kiện<span class="en">Timeline</span></h2>
       <ol class="sched">
         <li><time>10h00</time><span class="pic"><svg class="ico" aria-hidden="true"><use href="#i-welcome"/></svg></span><i class="dot"></i><span>Đón khách<span class="en">Welcome</span></span></li>
         <li><time>11h00</time><span class="pic"><svg class="ico" aria-hidden="true"><use href="#i-rings"/></svg></span><i class="dot"></i><span>Làm lễ<span class="en">Ceremony</span></span></li>
@@ -560,7 +560,8 @@ footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 16px 30p
 <script>
 (function(){
   var q = new URLSearchParams(location.search);
-  var to = (q.get('to') || '').trim();
+  function cleanName(s){ for (var i = 0; i < 3 && /%[0-9a-f]{2}/i.test(s); i++) { try { var d = decodeURIComponent(s); if (d === s) break; s = d; } catch (e) { break; } } return s.replace(/\+/g, ' ').normalize('NFC'); }
+  var to = cleanName(q.get('to') || '').trim();
   var side = (q.get('side') || 'bride').toLowerCase() === 'groom' ? 'groom' : 'bride';
   var formal = /^(family|gia-?dinh|formal)$/i.test(q.get('guests') || '');
   var $ = function(s){return document.querySelector(s)};
